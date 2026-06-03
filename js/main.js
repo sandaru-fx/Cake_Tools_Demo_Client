@@ -9,7 +9,60 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollEffects();
   initBackToTop();
   setActiveNavLink();
+  initLiveChat();
 });
+
+/* ─── Live Chat Widget ────────────────────────────── */
+function initLiveChat() {
+  const chatWidget = document.createElement('div');
+  chatWidget.className = 'live-chat-widget';
+  chatWidget.innerHTML = `
+    <div class="chat-toggle" id="chatToggle" style="position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: var(--color-primary); border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1000; transition: transform 0.3s ease;">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </div>
+    <div class="chat-window" id="chatWindow" style="position: fixed; bottom: 90px; right: 20px; width: 320px; background: white; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 1000; display: none; flex-direction: column; overflow: hidden; transform-origin: bottom right; animation: chatPop 0.3s ease-out;">
+      <div class="chat-header" style="background: var(--color-primary); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 32px; height: 32px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">👨‍🍳</div>
+          <div>
+            <h5 style="margin: 0; font-size: 1rem; color: white;">Baking Expert</h5>
+            <span style="font-size: 0.75rem; opacity: 0.8;">Typically replies in minutes</span>
+          </div>
+        </div>
+        <button id="chatClose" style="background: none; border: none; color: white; cursor: pointer; padding: 5px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="chat-body" style="padding: 20px; height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #fdfbfb;">
+        <div class="chat-msg received" style="background: white; border: 1px solid #eee; padding: 10px 15px; border-radius: 12px 12px 12px 0; align-self: flex-start; max-width: 85%; font-size: 0.9rem; color: var(--color-text); box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
+          Hello there! 👋 Welcome to CakeTools. Let me know if you need any help finding the perfect tools for your next masterpiece!
+        </div>
+      </div>
+      <div class="chat-footer" style="padding: 15px; border-top: 1px solid #eee; background: white; display: flex; gap: 10px;">
+        <input type="text" placeholder="Type a message..." style="flex: 1; padding: 10px 15px; border: 1px solid #ddd; border-radius: 20px; outline: none; font-size: 0.9rem;">
+        <button style="background: var(--color-primary); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button>
+      </div>
+    </div>
+    <style>
+      @keyframes chatPop {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      #chatToggle:hover { transform: scale(1.05) !important; }
+    </style>
+  `;
+  document.body.appendChild(chatWidget);
+
+  const chatToggle = document.getElementById('chatToggle');
+  const chatWindow = document.getElementById('chatWindow');
+  const chatClose = document.getElementById('chatClose');
+
+  chatToggle.addEventListener('click', () => {
+    chatWindow.style.display = chatWindow.style.display === 'none' ? 'flex' : 'none';
+  });
+
+  chatClose.addEventListener('click', () => {
+    chatWindow.style.display = 'none';
+  });
+}
 
 /* ─── Navigation ────────────────────────────────── */
 function initNavigation() {
